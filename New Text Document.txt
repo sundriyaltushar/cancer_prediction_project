@@ -1,0 +1,25 @@
+import streamlit as st
+import numpy as np
+import joblib
+model = joblib.load('cancer_prediction_model.pkl')
+scaler = joblib.load('scaler.pkl')
+st.title(" Breast Cancer Prediction App")
+st.markdown("Enter tumor features below to predict whether it's **benign** or **malignant**.")
+features = [
+    "mean radius", "mean texture", "mean perimeter", "mean area", "mean smoothness",
+    "mean compactness", "mean concavity", "mean concave points", "mean symmetry",
+    "mean fractal dimension"
+]
+user_inputs = []
+for feature in features:
+    value = st.number_input(f"{feature}", min_value=0.0, step=0.01)
+    user_inputs.append(value)
+if st.button("Predict"):
+    input_np = np.array(user_inputs).reshape(1, -1)
+    input_scaled = scaler.transform(input_np)
+    prediction = model.predict(input_scaled)
+    st.write("### Prediction Result:")
+    if prediction[0] == 1:
+        st.success("🟢 The tumor is **Benign**.")
+    else:
+        st.error("🔴 The tumor is **Malignant**.")

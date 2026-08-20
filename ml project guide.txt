@@ -1,0 +1,38 @@
+s1-code
+
+s2-cd C:\Users\zackyander\Downloads\cancer_prediction_project
+
+s3-python train_model.py
+
+s4-python -m streamlit run streamlit_app.py
+
+s5-values
+malignant tumors
+| Feature                | Example Value (Malignant) |
+| ---------------------- | ------------------------- |
+| mean radius            | 20.5                      |
+| mean texture           | 25.0                      |
+| mean perimeter         | 135.0                     |
+| mean area              | 900.0                     |
+| mean smoothness        | 0.12                      |
+| mean compactness       | 0.25                      |
+| mean concavity         | 0.30                      |
+| mean concave points    | 0.15                      |
+| mean symmetry          | 0.25                      |
+| mean fractal dimension | 0.08                      |
+
+benign tumor
+| Feature                | Example Value (Benign) |
+| ---------------------- | ---------------------- |
+| mean radius            | 12.0                   |
+| mean texture           | 15.0                   |
+| mean perimeter         | 80.0                   |
+| mean area              | 400.0                  |
+| mean smoothness        | 0.08                   |
+| mean compactness       | 0.05                   |
+| mean concavity         | 0.02                   |
+| mean concave points    | 0.02                   |
+| mean symmetry          | 0.18                   |
+| mean fractal dimension | 0.06                   |
+
+s6-ctrl+c to close
